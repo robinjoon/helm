@@ -35,7 +35,10 @@ dataStorage:
 resources:
   requests:
     memory: "2.5Gi"
-    cpu: "800m"
+    # 2-core 노드 스케줄링 여유 확보용으로 800m -> 500m 하향.
+    # valkey는 io-threads 1(사실상 단일 스레드)라 500m면 충분하고,
+    # limit은 1000m로 유지해 bgsave/AOF rewrite fork 시 버스트 허용.
+    cpu: "500m"
   limits:
     memory: "3Gi"
     cpu: "1000m"
